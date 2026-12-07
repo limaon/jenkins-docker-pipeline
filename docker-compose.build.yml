@@ -1,0 +1,12 @@
+# Etapa de BUILD: container isolado que apenas compila os fontes.
+services:
+  build:
+    image: maven:3.9-eclipse-temurin-21
+    working_dir: /app
+    user: "1000:1000"
+    environment:
+      HOME: /tmp
+      MAVEN_CONFIG: /tmp/.m2
+    volumes:
+      - .:/app
+    command: mvn -B -Dmaven.repo.local=/app/.m2/repository clean compile

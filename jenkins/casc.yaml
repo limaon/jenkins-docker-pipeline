@@ -1,0 +1,37 @@
+jenkins:
+  systemMessage: "Jenkins + Docker - Terceira Atividade Pratica (2026-2)"
+  numExecutors: 2
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: admin
+          password: ${JENKINS_ADMIN_PASSWORD:-admin}
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+
+unclassified:
+  location:
+    url: http://localhost:8080/
+
+jobs:
+  - script: |
+      pipelineJob('temperature-converter') {
+        description('Build e testes em containers Docker isolados (docker compose).')
+        parameters {
+          choiceParam('BRANCH', ['main', 'cenario-2-falha'], 'main = Cenario 1 (tudo certo) | cenario-2-falha = Cenario 2 (erro de compilacao)')
+        }
+        definition {
+          cpsScm {
+            scm {
+              git {
+                remote { url('https://github.com/limaon/jenkins-docker-pipeline.git') }
+                branch('*/^${BRANCH}')
+              }
+            }
+            scriptPath('Jenkinsfile')
+            lightweight(false)
+          }
+        }
+      }
