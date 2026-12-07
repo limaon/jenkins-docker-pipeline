@@ -1,35 +1,11 @@
-# Terceira Atividade Prática — Usando Containers com Integração Contínua (2026-2)
-
-## Condições de conclusão
-
-|                     |                                           |
-| ------------------- | ----------------------------------------- |
-| **Tema**            | Jenkins com Docker!                       |
-| **Objetivo**        | Usar o Jenkins com Docker em um pipeline! |
-| **Data de entrega** | Até o dia **07/12/2026**                  |
-
----
-
-## O que fazer
-
-Adaptar o Jenkins para realizar o **build** dos fontes em um container Docker e a **execução de testes** em outro container.
-
-## Diretivas a serem executadas
-
-1. Configurar uma máquina local com o Jenkins e integrá-lo com um projeto pessoal no GitHub.
-2. Criar um fonte em Java (ou qualquer linguagem da preferência do aluno) com 2 métodos simples (por exemplo, conversão de temperatura de Fahrenheit (F) para Celsius (C) e outro de F para C).
-3. Criar (no mínimo) 2 casos de teste para o método implementado.
-4. Configurar o Jenkins com o projeto no GitHub e realizar os cenários abaixo.
-
-> [!IMPORTANT]
-> Tanto o build quanto os testes devem ser feitos em **containers Docker isolados** — um container para build e outro para teste. Isto é, **cada etapa do pipeline deve ser isolada da outra!**
+# Terceira Atividade Prática - Usando Containers com Integração Contínua (2026-2)
 
 ### Cenários
 
-- 🎥 **Cenário 1 — Tudo certo!**
+- Video **Cenário 1 - Tudo certo!**
   Executar o job manualmente: o build é feito com sucesso e o teste (o conjunto de casos de teste) também é executado com sucesso.
 
-- 🎥 **Cenário 2 — Deu ruim!**
+- Video **Cenário 2 - Deu ruim!**
   Executar o job manualmente: o build falha durante o processo de compilação dos fontes!
 
 ---

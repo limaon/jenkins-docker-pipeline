@@ -1,7 +1,3 @@
-# Jenkins rodando em container, controlando o Docker do host via docker.sock.
-# O jenkins_home e montado no MESMO caminho do host para que os bind mounts
-# (.:/app) dos compose de build/teste apontem para o workspace correto.
-# Execute a partir da raiz do projeto: docker compose -f docker-compose.jenkins.yml up -d --build
 services:
   jenkins:
     build: ./jenkins
